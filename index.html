@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SKENSIS — SKENSA ANALISIS</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%2333658A'/><text y='72' x='50' text-anchor='middle' font-size='56' font-family='sans-serif' font-weight='900' fill='white'>S</text></svg>" />
+  <link rel="stylesheet" href="style.css" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.2/dist/chart.umd.min.js"></script>
+</head>
+<body>
+
+  <!-- ░░ NAVBAR ░░ -->
+  <nav class="navbar" id="navbar">
+    <a href="#" class="nav-logo">
+      <img src="logo.png" alt="SKENSIS Logo" class="nav-logo-mark" />
+      <span class="nav-logo-text">SKEN<span>SIS</span></span>
+    </a>
+    <ul class="nav-links">
+      <li><a href="#hero" class="active">Beranda</a></li>
+      <li><a href="#dashboard">Dashboard</a></li>
+      <li><a href="#jurusan">Jurusan</a></li>
+    </ul>
+    <div class="nav-badge">
+      <span id="total-responden">0 Responden</span>
+    </div>
+  </nav>
+
+  <!-- ░░ HERO ░░ -->
+  <section class="hero" id="hero">
+    <div class="hero-inner">
+      <div class="hero-pill fade-up">
+        <div class="hero-pill-dot">🎓</div>
+        Hasil Survei Siswa SMK
+      </div>
+      <h1 class="fade-up fade-up-d1">
+        Eksplorasi <span>Potensi</span> dan<br/>Rencana Masa Depan Siswa
+      </h1>
+      <p class="fade-up fade-up-d2">
+        Data lengkap hobi, bidang minat, dan rencana pasca-lulus dari seluruh siswa,
+        divisualisasikan secara interaktif per jurusan.
+      </p>
+      <div class="hero-stats fade-up fade-up-d3">
+        <div class="hero-stat">
+          <strong id="stat-responden">0</strong>
+          <span>Total Responden</span>
+        </div>
+        <div class="hero-stat-divider"></div>
+        <div class="hero-stat">
+          <strong id="stat-jurusan">12</strong>
+          <span>Jurusan</span>
+        </div>
+        <div class="hero-stat-divider"></div>
+        <div class="hero-stat">
+          <strong>3</strong>
+          <span>Aspek Survei</span>
+        </div>
+      </div>
+      <a href="#dashboard" class="hero-cta fade-up fade-up-d4">
+        Lihat Dashboard →
+      </a>
+    </div>
+  </section>
+
+  <hr class="divider" />
+
+  <!-- ░░ DASHBOARD ░░ -->
+  <div id="dashboard">
+    <section class="section">
+      <div class="section-header fade-up">
+        <div class="section-tag">Ringkasan Data</div>
+        <h2 class="section-title">Data <span>Keseluruhan</span></h2>
+        <p class="section-sub">Gambaran umum dari seluruh responden lintas jurusan</p>
+      </div>
+
+      <!-- Row 1: Pie Charts -->
+      <div class="dashboard-row1">
+        <!-- Card 1: Hobi -->
+        <div class="card fade-up fade-up-d1">
+          <div class="card-header">
+            <span class="card-title">Hobi Terpopuler</span>
+            <span class="card-badge">Top 5</span>
+          </div>
+          <div class="chart-container chart-pie">
+            <canvas id="chartHobiOverview"></canvas>
+          </div>
+        </div>
+
+        <!-- Card 2: Minat -->
+        <div class="card fade-up fade-up-d2">
+          <div class="card-header">
+            <span class="card-title">Bidang Paling Diminati</span>
+            <span class="card-badge">Top 5</span>
+          </div>
+          <div class="chart-container chart-pie">
+            <canvas id="chartMinatOverview"></canvas>
+          </div>
+        </div>
+      </div>
+
+      <!-- Row 2: Rencana Lulus -->
+      <div class="dashboard-row2">
+        <div class="card fade-up">
+          <div class="card-header">
+            <span class="card-title">Rencana Setelah Lulus</span>
+            <span class="card-badge">Semua Jurusan</span>
+          </div>
+          <div class="chart-container chart-bar-full">
+            <canvas id="chartRencanaOverview"></canvas>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <hr class="divider" />
+
+  <!-- ░░ JURUSAN GRID ░░ -->
+  <div id="jurusan">
+    <section class="section">
+      <div class="section-header fade-up">
+        <div class="section-tag">Program Keahlian</div>
+        <h2 class="section-title">Detail per <span>Jurusan</span></h2>
+        <p class="section-sub">Klik kartu jurusan untuk melihat data hobi, minat, dan rencana siswa secara spesifik</p>
+      </div>
+      <div class="jurusan-grid" id="jurusanGrid">
+        <!-- injected by JS -->
+        <div class="loading">⏳</div>
+      </div>
+    </section>
+  </div>
+
+  <!-- ░░ MODAL DETAIL JURUSAN ░░ -->
+  <div class="modal-overlay" id="modalOverlay" onclick="closeModal(event)">
+    <div class="modal" id="modal">
+      <div class="modal-header">
+        <div class="modal-header-left">
+          <div class="modal-icon" id="modalIcon"></div>
+          <div>
+            <div class="modal-title" id="modalTitle">Nama Jurusan</div>
+            <div class="modal-subtitle" id="modalSubtitle">Program Keahlian — SMK</div>
+          </div>
+        </div>
+        <button class="modal-close" onclick="closeModal()">✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="modal-grid">
+          <!-- Hobi Card -->
+          <div class="modal-card">
+            <div class="modal-card-title">Hobi Siswa (Persentase)</div>
+            <div class="modal-chart-container">
+              <canvas id="modalChartHobi"></canvas>
+            </div>
+          </div>
+          <!-- Minat Card -->
+          <div class="modal-card">
+            <div class="modal-card-title">Bidang Minat (Persentase)</div>
+            <div class="modal-chart-container">
+              <canvas id="modalChartMinat"></canvas>
+            </div>
+          </div>
+          <!-- Rencana Card -->
+          <div class="modal-card">
+            <div class="modal-card-title">Rencana Lulus (Persentase)</div>
+            <div class="modal-chart-container">
+              <canvas id="modalChartRencana"></canvas>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ░░ FOOTER ░░ -->
+  <footer>
+    <div class="footer-logo">SKEN<span>SIS</span></div>
+    <p>Skensa Analisis Potensi dan Rencana Masa Depan Siswa </p>
+    <p>© 2026 SKENSIS — Kelompok D'Celup</p>
+  </footer>
+
+  <!-- ░░ TOAST ░░ -->
+  <div class="toast" id="toast"></div>
+
+  <!-- ░░ SCRIPTS ░░ -->
+  <script src="script.js"></script>
+</body>
+</html>
